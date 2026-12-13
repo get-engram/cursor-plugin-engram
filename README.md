@@ -11,11 +11,36 @@ Give your AI coding agent long-term memory. Engram stores complete conversation 
 
 ## Setup
 
-1. Install the plugin from the Cursor Marketplace
-2. Get an API key at [getengram.app](https://getengram.app/signup?ref=cursor)
-3. Add your API key to Cursor settings:
-   - Open Settings > MCP
-   - Set `ENGRAM_API_KEY` to your key
+The plugin is not in the Cursor Marketplace yet. Install it from this repository:
+
+1. Copy it into Cursor's local plugin folder:
+
+   ```bash
+   git clone https://github.com/get-engram/cursor-plugin-engram ~/.cursor/plugins/local/engram
+   ```
+
+2. Reload Cursor (Command Palette > "Developer: Reload Window").
+3. Sign in when Cursor asks you to connect Engram. You can create a free account on that page. No API key is needed.
+
+### Only the server, or an API key
+
+To use Engram without the plugin's rules and skill, add the server to `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "engram": {
+      "url": "https://mcp.getengram.app/mcp"
+    }
+  }
+}
+```
+
+To use an API key instead of signing in, get one at [getengram.app](https://getengram.app/signup?ref=cursor), put it in the `ENGRAM_API_KEY` environment variable, and add this next to `"url"`:
+
+```json
+"headers": { "Authorization": "Bearer ${env:ENGRAM_API_KEY}" }
+```
 
 ## MCP Tools
 

@@ -1,9 +1,9 @@
 {
   "name": "engram",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Persistent memory for AI agents — store and search full conversation transcripts with semantic search",
   "author": {
-    "name": "Get Engram LLC",
+    "name": "Engram AI Inc",
     "email": "hello@getengram.app"
   },
   "homepage": "https://getengram.app",
